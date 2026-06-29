@@ -33,7 +33,7 @@ export function Outputs() {
   return (
     <Body>
       <OutputsCard
-        title='Further contributions'
+        title='Scientific Publications'
         loading={loading}
         outputs={articles}
         error={error}
