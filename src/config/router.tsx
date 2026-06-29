@@ -1,6 +1,7 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { Layout } from '../Layout';
 import {
+  AnnualLectures,
   Booklets,
   Conferences,
   Contacts,
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
       {
         path: 'booklets',
         element: <Booklets />,
+      },
+      {
+        path: 'annual-lectures',
+        element: <AnnualLectures />,
       },
       {
         path: 'conferences',
