@@ -36,9 +36,9 @@ export const ActivitiesCard = ({
       </Card.Content>
       {activity.data.links && activity.data.links.length > 0 && (
         <div className='mt-auto ml-auto text-end italic text-sm'>
-          <span>Discover more at</span>
           {activity.data.links.map((link, index) => (
             <Fragment key={link.link.url}>
+              <span>{link['link-description'][0].text}</span>
               <Card.Link to={link.link.url}>
                 {link['link-title'][0].text}
               </Card.Link>

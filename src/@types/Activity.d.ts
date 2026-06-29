@@ -17,14 +17,9 @@ export type Activity = {
       },
     ];
     links: {
-      'link-title': [
-        {
-          text: string;
-        },
-      ];
-      link: {
-        url: string;
-      };
+      'link-title': [{ text: string }];
+      'link-description': [{ text: string }];
+      link: { url: string };
     }[];
   };
 };
