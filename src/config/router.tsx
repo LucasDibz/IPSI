@@ -3,7 +3,6 @@ import { Layout } from '../Layout';
 import {
   AnnualLectures,
   Booklets,
-  Conferences,
   Contacts,
   Courses,
   ErrorPage,
@@ -28,10 +27,6 @@ export const router = createBrowserRouter([
       {
         path: 'annual-lectures',
         element: <AnnualLectures />,
-      },
-      {
-        path: 'conferences',
-        element: <Conferences />,
       },
       {
         path: 'courses',

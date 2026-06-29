@@ -47,6 +47,12 @@ export function AnnualLectures() {
       new Date(a.data['start-date']) < new Date(b.data['start-date']) ? 1 : -1,
     );
 
+  const conferences = events
+    ?.filter((event) => event.data.type === 'conference')
+    .sort((a, b) =>
+      new Date(a.data['start-date']) < new Date(b.data['start-date']) ? 1 : -1,
+    );
+
   const eventProps = { loading, error };
 
   return (
@@ -77,6 +83,14 @@ export function AnnualLectures() {
         <Body.Section className='grid md:grid-cols-2 xl:grid-cols-3 gap-8'>
           {pastLectures?.map((lecture) => (
             <EventCard {...eventProps} key={lecture.uid} event={lecture} />
+          ))}
+        </Body.Section>
+
+        <Body.PageTitle>Other Academic Events</Body.PageTitle>
+
+        <Body.Section className='grid md:grid-cols-2 xl:grid-cols-3 gap-8'>
+          {conferences?.map((conference) => (
+            <EventCard {...eventProps} key={conference.uid} event={conference} />
           ))}
         </Body.Section>
       </Body>

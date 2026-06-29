@@ -97,7 +97,7 @@ export function Booklets() {
         </Card>
       </Body.Section>
       <OutputsCard
-        title='Scientific Publications'
+        title='Other Scientific Publications'
         loading={loading}
         outputs={articles}
         error={error}
