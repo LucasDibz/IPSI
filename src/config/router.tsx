@@ -1,6 +1,7 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { Layout } from '../Layout';
 import {
+  Booklets,
   Conferences,
   Contacts,
   Courses,
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
       {
         path: 'scientific-publications',
         element: <Outputs />,
+      },
+      {
+        path: 'booklets',
+        element: <Booklets />,
       },
       {
         path: 'conferences',

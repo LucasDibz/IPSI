@@ -1,4 +1,5 @@
 export * from './AboutUs';
+export * from './Booklets';
 export * from './Conferences';
 export * from './Contacts';
 export * from './Courses';
