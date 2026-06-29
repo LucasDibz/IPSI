@@ -1,5 +1,7 @@
+import { useAllPrismicDocumentsByType } from '@prismicio/react';
 import { useState } from 'react';
-import { Body, Card } from '../components';
+import type { Output } from '../@types';
+import { Body, Card, OutputsCard } from '../components';
 
 export function Booklets() {
   const years = [2025, 2024, 2023];
@@ -7,6 +9,33 @@ export function Booklets() {
 
   const bookletSrc = `/NOVA-IPSI-Booklet-${activeBookletYear}.pdf`;
   const bookletImage = `/images/booklet-${activeBookletYear}.jpg`;
+
+  const [outputs, { state, error }] = useAllPrismicDocumentsByType<Output>(
+    'outputs',
+    {
+      graphQuery: `{
+        outputs {
+          ...outputsFields
+
+          authors {
+            author {
+              ...on ipsers {
+                name
+                image
+                url
+              }
+            }
+          }
+        }
+      }`,
+    },
+  );
+
+  const loading = state === 'loading';
+
+  const articles = outputs
+    ?.filter((output) => output.data.type === 'article')
+    .sort((a, b) => (new Date(a.data.date) < new Date(b.data.date) ? 1 : -1));
 
   return (
     <Body>
@@ -67,6 +96,12 @@ export function Booklets() {
           </Card.Content>
         </Card>
       </Body.Section>
+      <OutputsCard
+        title='Scientific Publications'
+        loading={loading}
+        outputs={articles}
+        error={error}
+      />
     </Body>
   );
 }

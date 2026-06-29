@@ -8,7 +8,6 @@ import {
   Courses,
   ErrorPage,
   Home,
-  Outputs,
   SINPL,
 } from '../pages';
 
@@ -21,10 +20,6 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
-      },
-      {
-        path: 'scientific-publications',
-        element: <Outputs />,
       },
       {
         path: 'booklets',
