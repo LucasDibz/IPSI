@@ -98,23 +98,6 @@ export function SinplProjectCard({
             )}
           </section>
 
-          {imageSrc && (
-            <section className='flex flex-col gap-3'>
-              <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
-                Project overview
-              </h4>
-              <div className='w-full max-w-[560px] mx-auto overflow-hidden rounded-lg border border-slate-200 shadow-sm'>
-                <img
-                  src={imageSrc}
-                  alt={`${title} project overview`}
-                  className='block w-full h-auto'
-                  width={400}
-                  height={555}
-                />
-              </div>
-            </section>
-          )}
-
           {download && (
             <section className='flex flex-col items-center gap-3'>
               <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
@@ -136,6 +119,23 @@ export function SinplProjectCard({
               >
                 Download {download.title}
               </a>
+            </section>
+          )}
+
+          {imageSrc && (
+            <section className='flex flex-col gap-3'>
+              <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
+                Project overview
+              </h4>
+              <div className='w-full max-w-[560px] mx-auto overflow-hidden rounded-lg border border-slate-200 shadow-sm'>
+                <img
+                  src={imageSrc}
+                  alt={`${title} project overview`}
+                  className='block w-full h-auto'
+                  width={400}
+                  height={555}
+                />
+              </div>
             </section>
           )}
         </div>
