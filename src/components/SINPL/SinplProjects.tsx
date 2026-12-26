@@ -9,6 +9,7 @@ const projects = [
   {
     title: 'Project Year 2',
     label: 'Midterm seminar "Pathways of IP law teaching" 1 June 2026',
+    imageSrc: './images/sinpl-eu-project-3.jpeg',
     pdfFile: './Course syllabus year2.pdf',
     download: {
       title: 'EU IP Law Deck 2026',
@@ -17,7 +18,13 @@ const projects = [
   },
   {
     title: 'Project Year 3',
-    label: 'Final conference "Sustainability through EU IP Law"',
+    label:
+      'Final conference "The future of IP and Sustainability in the EU - 2 April 2027"',
+    pdfFile: './Course syllabus year3.pdf',
+    download: {
+      title: 'IPS MATRIX',
+      file: './IPS MATRIX.pdf',
+    },
   },
 ];
 

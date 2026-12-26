@@ -16,6 +16,44 @@ type Project = {
 
 type Props = { project: Project };
 
+function PdfPreview({ file }: { file: string }) {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [previewWidth, setPreviewWidth] = useState(320);
+
+  useEffect(() => {
+    const element = previewRef.current;
+    if (!element) return;
+
+    const updateWidth = () => {
+      setPreviewWidth(Math.min(element.clientWidth, 560));
+    };
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={previewRef}
+      className='w-full max-w-[560px] mx-auto overflow-hidden rounded-lg border border-slate-200 bg-white'
+    >
+      <Document
+        file={file}
+        loading={
+          <div className='h-64 flex items-center justify-center'>
+            <Spinner />
+          </div>
+        }
+        className='flex items-center justify-center'
+      >
+        <Page pageNumber={1} width={previewWidth} />
+      </Document>
+    </div>
+  );
+}
+
 export function SinplProjectCard({
   project: { label, title, imageSrc, pdfFile, download },
 }: Props) {
@@ -39,73 +77,66 @@ export function SinplProjectCard({
       <Card.Title className='text-xl font-bold text-heading'>
         {title}
       </Card.Title>
-      <Card.Content>
-        <div className='md:flex-row flex-col flex justify-center gap-6'>
-          <div className='md:w-1/2 flex mt-2 md:mt-0 justify-center items-center overflow-hidden'>
+      <Card.Content className='w-full'>
+        <div className='grid grid-cols-1 gap-6'>
+          <section className='flex flex-col gap-3'>
+            <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
+              Course syllabus
+            </h4>
             {pdfFile ? (
               <button
                 type='button'
                 onClick={() => setOpen(true)}
-                className='group relative w-full h-full overflow-hidden rounded-lg shadow hover:shadow-lg transition cursor-pointer border border-slate-200'
+                aria-label={`Preview ${title} course syllabus`}
+                className='group relative w-full rounded-lg transition hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading'
               >
-                <Document
-                  file={pdfFile}
-                  loading={
-                    <div className='w-48 h-64 flex items-center justify-center'>
-                      <Spinner />
-                    </div>
-                  }
-                  className='flex items-center justify-center h-full'
-                >
-                  <Page pageNumber={1} scale={0.4} />
-                </Document>
-                <div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition' />
+                <PdfPreview file={pdfFile} />
+                <span className='absolute inset-0 rounded-lg bg-black/0 transition group-hover:bg-black/10' />
               </button>
             ) : (
               <span className='text-sm text-slate-400 italic'>Coming soon</span>
             )}
-          </div>
+          </section>
 
           {imageSrc && (
-            <div className='md:w-1/2 rounded-lg shadow hover:shadow-lg transition overflow-hidden'>
-              <img
-                src={imageSrc}
-                alt='Project'
-                className='w-full h-auto'
-                width={400}
-                height={555}
-              />
-            </div>
+            <section className='flex flex-col gap-3'>
+              <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
+                Project overview
+              </h4>
+              <div className='w-full max-w-[560px] mx-auto overflow-hidden rounded-lg border border-slate-200 shadow-sm'>
+                <img
+                  src={imageSrc}
+                  alt={`${title} project overview`}
+                  className='block w-full h-auto'
+                  width={400}
+                  height={555}
+                />
+              </div>
+            </section>
           )}
 
           {download && (
-            <div className='md:w-1/2 flex flex-col mt-2 md:mt-0 justify-center items-center gap-2 overflow-hidden'>
+            <section className='flex flex-col items-center gap-3'>
+              <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
+                {download.title}
+              </h4>
               <a
                 href={download.file}
                 download
-                className='group relative w-full h-full overflow-hidden rounded-lg shadow hover:shadow-lg transition cursor-pointer border border-slate-200'
+                aria-label={`Download ${download.title}`}
+                className='group relative block w-full rounded-lg transition hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading'
               >
-                <Document
-                  file={download.file}
-                  loading={
-                    <div className='w-48 h-64 flex items-center justify-center'>
-                      <Spinner />
-                    </div>
-                  }
-                  className='flex items-center justify-center h-full'
-                >
-                  <Page pageNumber={1} scale={0.4} />
-                </Document>
-                <div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition' />
+                <PdfPreview file={download.file} />
+                <span className='absolute inset-0 rounded-lg bg-black/0 transition group-hover:bg-black/10' />
               </a>
               <a
                 href={download.file}
                 download
-                className='w-fit px-3 py-2 text-center text-white border border-slate-400 bg-heading rounded-lg hover:brightness-90'
+                className='w-fit rounded-lg border border-slate-400 bg-heading px-4 py-2 text-center text-white transition hover:brightness-90'
               >
-                Download here the <br /> {download.title}
+                Download {download.title}
               </a>
-            </div>
+            </section>
           )}
         </div>
 
@@ -129,7 +160,11 @@ export function SinplProjectCard({
           </Dialog>
         )}
 
-        <p className='font-semibold text-heading mt-4 text-center'>{label}</p>
+        {label && (
+          <p className='mt-6 text-center font-semibold leading-relaxed text-heading'>
+            {label}
+          </p>
+        )}
       </Card.Content>
     </Card>
   );
