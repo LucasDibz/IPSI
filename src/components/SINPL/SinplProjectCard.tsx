@@ -123,10 +123,7 @@ export function SinplProjectCard({
           )}
 
           {imageSrc && (
-            <section className='flex flex-col gap-3'>
-              <h4 className='mx-auto w-full max-w-[560px] text-sm font-semibold text-slate-700'>
-                Project overview
-              </h4>
+            <section>
               <div className='w-full max-w-[560px] mx-auto overflow-hidden rounded-lg border border-slate-200 shadow-sm'>
                 <img
                   src={imageSrc}
